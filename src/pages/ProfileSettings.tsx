@@ -1,12 +1,12 @@
 
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Avatar, AvatarFallback } from '../components/ui/avatar';
-import { Separator } from '../components/ui/separator';
+import { Button } from '../components/ui-setup/button';
+import { Input } from '../components/ui-setup/input';
+import { Label } from '../components/ui-setup/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui-setup/card';
+import { Avatar, AvatarFallback } from '../components/ui-setup/avatar';
+import { Separator } from '../components/ui-setup/separator';
 import { User, Mail, Phone, MapPin, Calendar, Save, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../hooks/use-toast';

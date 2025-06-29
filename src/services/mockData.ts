@@ -1,144 +1,72 @@
-
 import { Schedule, DashboardStats } from '../types/schedule';
+import { scheduleService } from './scheduleService';
 
-export const mockSchedules: Schedule[] = [
-  {
-    id: '1',
-    caregiverName: 'Melissa Adam',
-    caregiverId: '1',
-    serviceName: 'Service Name A',
-    location: 'Casa Grande Apartment',
-    date: 'Mon, 15 Jan 2025',
-    time: '09:00 - 10:00',
-    status: 'scheduled',
-    clientContact: {
-      email: 'melissa@gmail.com',
-      phone: '+44 1232 212 3233'
-    },
-    address: '4333 Willson Street, Minneapolis, MN, 55415',
-    serviceNotes: 'Lorem ipsum dolor sit amet consectetur. Present adipiscing molestudas est vestibulum leo tempus sociis. Sodales libero mauris eu donec tempor in sagittis urna turpis. Vitae et vestibulum convallis volutpat commodd blandit in fusce viverra. Semper magna amet ipsum massa turpis non tortor. Etiam diam neque tristique nulla. Ipsum duis praesent sed a mattis mauris morbi aliquam. Enim quam amet oras nibh. Amet eget malesuada ac in ultrices. Viverra sagittis senean vulputate at orci aliquam enim.',
-    tasks: [
-      {
-        id: '1',
-        name: 'Activity Name A',
-        description: 'Lorem ipsum dolor sit amet consectetur. Est id ullamcorper magna faucibus. Donec id at eu nibh sed lacus id. At mauris diam faucibus adipiscing feugiat dui lobortis.',
-        completed: false
-      },
-      {
-        id: '2',
-        name: 'Activity Name A',
-        description: 'Lorem ipsum dolor sit amet consectetur. Est id ullamcorper magna faucibus. Donec id at eu nibh sed lacus id. At mauris diam faucibus adipiscing feugiat dui lobortis.',
-        completed: false
-      },
-      {
-        id: '3',
-        name: 'Activity Name A',
-        description: 'Lorem ipsum dolor sit amet consectetur. Est id ullamcorper magna faucibus. Donec id at eu nibh sed lacus id. At mauris diam faucibus adipiscing feugiat dui lobortis.',
-        completed: false
-      },
-      {
-        id: '4',
-        name: 'Activity Name A',
-        description: 'Lorem ipsum dolor sit amet consectetur. Est id ullamcorper magna faucibus. Donec id at eu nibh sed lacus id. At mauris diam faucibus adipiscing feugiat dui lobortis.',
-        completed: false
-      }
-    ]
-  },
-  {
-    id: '2',
-    caregiverName: 'Melissa Adam',
-    caregiverId: '1',
-    serviceName: 'Service Name A',
-    location: 'Casa Grande Apartment',
-    date: 'Mon, 15 Jan 2025',
-    time: '09:00 - 10:00',
-    status: 'in-progress',
-    clientContact: {
-      email: 'melissa@gmail.com',
-      phone: '+44 1232 212 3233'
-    },
-    address: '4333 Willson Street, Minneapolis, MN, 55415',
-    serviceNotes: 'Lorem ipsum dolor sit amet consectetur. Present adipiscing molestudas est vestibulum leo tempus sociis.',
-    tasks: [
-      {
-        id: '1',
-        name: 'Activity Name A',
-        description: 'Lorem ipsum dolor sit amet consectetur. Est id ullamcorper magna faucibus.',
-        completed: false
-      }
-    ],
-    clockInTime: '2025-01-15T09:00:00',
-    duration: '01:35:40'
-  },
-  {
-    id: '3',
-    caregiverName: 'Melissa Adam',
-    caregiverId: '1',
-    serviceName: 'Service Name A',
-    location: 'Casa Grande Apartment',
-    date: 'Mon, 15 Jan 2025',
-    time: '09:00 - 10:00',
-    status: 'completed',
-    clientContact: {
-      email: 'melissa@gmail.com',
-      phone: '+44 1232 212 3233'
-    },
-    address: '4333 Willson Street, Minneapolis, MN, 55415',
-    serviceNotes: 'Lorem ipsum dolor sit amet consectetur.',
-    tasks: [
-      {
-        id: '1',
-        name: 'Activity Name A',
-        description: 'Lorem ipsum dolor sit amet consectetur.',
-        completed: true
-      }
-    ],
-    clockInTime: '2025-01-15T09:00:00',
-    clockOutTime: '2025-01-15T10:00:00',
-    duration: '01:00:00'
-  },
-  {
-    id: '4',
-    caregiverName: 'Melissa Adam',
-    caregiverId: '1',
-    serviceName: 'Service Name A',
-    location: 'Casa Grande Apartment',
-    date: 'Mon, 15 Jan 2025',
-    time: '09:00 - 10:00',
-    status: 'cancelled',
-    clientContact: {
-      email: 'melissa@gmail.com',
-      phone: '+44 1232 212 3233'
-    },
-    address: '4333 Willson Street, Minneapolis, MN, 55415',
-    serviceNotes: 'Lorem ipsum dolor sit amet consectetur.',
-    tasks: []
-  }
-];
-
+// Keep the mock stats for now since we don't have a specific endpoint for stats
 export const mockStats: DashboardStats = {
-  missedScheduled: 7,
-  upcomingToday: 12,
-  completedToday: 5
+  missedScheduled: 0,
+  upcomingToday: 0,
+  completedToday: 0
 };
 
-export const getSchedules = (): Promise<Schedule[]> => {
-  return new Promise(resolve => {
-    setTimeout(() => resolve(mockSchedules), 500);
-  });
+export const getSchedules = async (): Promise<Schedule[]> => {
+  try {
+    return await scheduleService.getAllSchedules();
+  } catch (error) {
+    console.error('Error fetching schedules:', error);
+    throw error;
+  }
 };
 
-export const getScheduleById = (id: string): Promise<Schedule | undefined> => {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      const schedule = mockSchedules.find(s => s.id === id);
-      resolve(schedule);
-    }, 300);
-  });
+export const getScheduleById = async (id: string): Promise<Schedule | undefined> => {
+  try {
+    const schedule = await scheduleService.getScheduleById(id);
+    return schedule;
+  } catch (error) {
+    console.error('Error fetching schedule:', error);
+    return undefined;
+  }
 };
 
-export const getStats = (): Promise<DashboardStats> => {
-  return new Promise(resolve => {
-    setTimeout(() => resolve(mockStats), 300);
-  });
+export const getStats = async (): Promise<DashboardStats> => {
+  try {
+    // For now, we'll calculate stats from the schedules
+    // You can create a dedicated endpoint for this later
+    const schedules = await scheduleService.getTodaySchedules();
+    
+    const todaySchedules = schedules.filter(s => {
+      const today = new Date().toDateString();
+      const scheduleDate = new Date(s.date).toDateString();
+      return today === scheduleDate;
+    });
+    
+    const stats: DashboardStats = {
+      missedScheduled: todaySchedules.filter(s => s.status === 'cancelled').length,
+      upcomingToday: todaySchedules.filter(s => s.status === 'scheduled').length,
+      completedToday: todaySchedules.filter(s => s.status === 'completed').length,
+    };
+    
+    return stats;
+  } catch (error) {
+    console.error('Error calculating stats:', error);
+    return mockStats;
+  }
+};
+
+// Location utility functions for clock-in/out
+export const startVisit = async (scheduleId: string, latitude: number, longitude: number) => {
+  try {
+    return await scheduleService.startVisit(scheduleId, { latitude, longitude });
+  } catch (error) {
+    console.error('Error starting visit:', error);
+    throw error;
+  }
+};
+
+export const endVisit = async (scheduleId: string, latitude: number, longitude: number) => {
+  try {
+    return await scheduleService.endVisit(scheduleId, { latitude, longitude });
+  } catch (error) {
+    console.error('Error ending visit:', error);
+    throw error;
+  }
 };
