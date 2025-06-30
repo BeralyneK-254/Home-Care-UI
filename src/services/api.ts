@@ -13,7 +13,10 @@ export const API_ENDPOINTS = {
   END_VISIT: '/api/user/schedules',
 
   // Health check
-  STATUS: '/status'
+  STATUS: '/status',
+
+  //tasks
+  TASK: '/tasks',
 };
 
 export const apiRequest = async (endpoint: string, options: RequestInit = {}) => {

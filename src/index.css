@@ -92,6 +92,55 @@
   }
 }
 
+
+/*leaflet*/
+
+/* Fix Leaflet z-index issues with modals */
+.leaflet-container-custom {
+  z-index: 1 !important;
+}
+
+.leaflet-container-custom .leaflet-pane {
+  z-index: 1 !important;
+}
+
+.leaflet-container-custom .leaflet-tile-pane {
+  z-index: 1 !important;
+}
+
+.leaflet-container-custom .leaflet-overlay-pane {
+  z-index: 2 !important;
+}
+
+.leaflet-container-custom .leaflet-shadow-pane {
+  z-index: 3 !important;
+}
+
+.leaflet-container-custom .leaflet-marker-pane {
+  z-index: 4 !important;
+}
+
+.leaflet-container-custom .leaflet-tooltip-pane {
+  z-index: 5 !important;
+}
+
+.leaflet-container-custom .leaflet-popup-pane {
+  z-index: 6 !important;
+}
+
+.leaflet-container-custom .leaflet-map-pane canvas {
+  z-index: 1 !important;
+}
+
+.leaflet-container-custom .leaflet-map-pane svg {
+  z-index: 1 !important;
+}
+
+/* Ensure control elements don't interfere */
+.leaflet-container-custom .leaflet-control-container {
+  z-index: 7 !important;
+}
+
 @layer base {
   * {
     @apply border-border;
